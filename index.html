@@ -179,119 +179,6 @@ section{position:relative;z-index:1;width:100%;}
 .tl-label{font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;}
 .tl-desc{font-family:'Cormorant Garamond',serif;font-size:1.08rem;font-style:italic;color:rgba(255,248,240,.75);line-height:1.65;}
 
-/* LOVE TILES */
-#love-list{
-  padding:7rem 4rem;
-  background:radial-gradient(ellipse at 70% 50%,#3a1242 0%,var(--deep) 65%);
-  text-align:center;
-  position:relative;
-  overflow:hidden;
-  isolation:isolate;
-}
-#love-list::before,
-#love-list::after{
-  content:'';
-  position:absolute;
-  border-radius:50%;
-  filter:blur(6px);
-  pointer-events:none;
-  z-index:0;
-}
-#love-list::before{
-  width:420px;height:420px;
-  left:-140px;top:20px;
-  background:radial-gradient(circle,rgba(232,83,106,.2),transparent 68%);
-  animation:loveAura 11s ease-in-out infinite alternate;
-}
-#love-list::after{
-  width:360px;height:360px;
-  right:-90px;bottom:10px;
-  background:radial-gradient(circle,rgba(212,168,83,.16),transparent 70%);
-  animation:loveAura 12s ease-in-out infinite alternate-reverse;
-}
-#love-list > .reveal,#love-list > .love-grid{position:relative;z-index:2;}
-.love-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
-  gap:1.5rem;
-  max-width:1500px;
-  margin:3.5rem auto 0;
-  perspective:1200px;
-}
-.love-tile{
-  background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.02));
-  border:1px solid rgba(249,197,208,.16);
-  border-radius:18px;
-  padding:2rem 1.6rem;
-  text-align:center;
-  transition:background .35s,transform .35s,border-color .35s,box-shadow .35s;
-  cursor:default;
-  position:relative;
-  overflow:hidden;
-  transform-style:preserve-3d;
-  box-shadow:0 12px 36px rgba(0,0,0,.28);
-}
-.love-tile::before{
-  content:'';
-  position:absolute;
-  inset:-40%;
-  background:conic-gradient(from 220deg,rgba(232,83,106,.22),transparent 30%,rgba(212,168,83,.18),transparent 66%,rgba(232,83,106,.2));
-  opacity:0;
-  transition:opacity .45s ease;
-  animation:tileSpin 8s linear infinite;
-}
-.love-tile::after{
-  content:'';
-  position:absolute;
-  top:0;left:-130%;
-  width:55%;height:100%;
-  background:linear-gradient(100deg,transparent,rgba(255,255,255,.22),transparent);
-  transform:skewX(-18deg);
-  transition:left .6s ease;
-}
-.love-tile:hover,
-.love-tile.active{
-  background:linear-gradient(160deg,rgba(232,83,106,.16),rgba(255,255,255,.02));
-  border-color:rgba(232,83,106,.45);
-  transform:translateY(-8px) rotateX(5deg);
-  box-shadow:0 24px 56px rgba(232,83,106,.2);
-}
-.love-tile:hover::before,
-.love-tile.active::before{opacity:.65;}
-.love-tile:hover::after,
-.love-tile.active::after{left:130%;}
-.love-tile-emoji{
-  font-size:2.4rem;
-  margin-bottom:.8rem;
-  display:block;
-  transform:translateZ(24px);
-  animation:emojiFloat 2.8s ease-in-out infinite;
-}
-.love-tile-text{
-  font-family:'Cormorant Garamond',serif;
-  font-size:1rem;
-  font-style:italic;
-  color:rgba(255,248,240,.78);
-  line-height:1.6;
-  transform:translateZ(18px);
-}
-.love-tile.visible{
-  animation:loveRise .8s cubic-bezier(.2,.65,.2,1) both;
-  animation-delay:calc(var(--i,0) * 85ms);
-}
-.love-spark-layer{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;}
-.love-spark{
-  position:absolute;
-  bottom:-16px;
-  opacity:0;
-  animation:loveSparkRise linear forwards;
-}
-@keyframes loveAura{from{transform:translateY(0) scale(1)}to{transform:translateY(26px) scale(1.08)}}
-@keyframes tileSpin{to{transform:rotate(360deg)}}
-@keyframes emojiFloat{0%,100%{transform:translateY(0) translateZ(24px)}50%{transform:translateY(-7px) translateZ(24px)}}
-@keyframes loveRise{from{opacity:0;transform:translateY(26px) scale(.95)}to{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes loveSparkRise{0%{transform:translateY(0) rotate(0deg) scale(.8);opacity:0}15%{opacity:.85}100%{transform:translateY(-240px) rotate(30deg) scale(1.12);opacity:0}}
-
 /* VIDEOS */
 #videos{padding:7rem 4rem;background:linear-gradient(180deg,#1a0d1c 0%,var(--deep) 100%);text-align:center;}
 .videos-intro{margin-bottom:3.5rem;}
@@ -480,7 +367,7 @@ section{position:relative;z-index:1;width:100%;}
 
 /* RESPONSIVE */
 @media(max-width:768px){
-  #cards,#letter,#timeline,#videos,#love-list,#bottom,#quote-band,#wish-sky{padding-left:1.5rem;padding-right:1.5rem;}
+  #cards,#letter,#timeline,#videos,#bottom,#quote-band,#wish-sky{padding-left:1.5rem;padding-right:1.5rem;}
   #photos .section-label,#photos .section-title{padding:0 1.5rem;}
   #hero{min-height:100svh;}
   .hero-content{padding:1.5rem .9rem;}
@@ -505,23 +392,19 @@ section{position:relative;z-index:1;width:100%;}
   .wish-sky-wrap{padding:1rem 1rem 1.4rem;}
   .wish-orbits{min-height:185px;}
   .wish-chip{font-size:.68rem;letter-spacing:.1em;padding:.66rem .9rem;}
-  .love-grid{gap:1rem;margin-top:2rem;}
-  .love-tile{padding:1.4rem 1.1rem;}
-  .love-tile:hover,.love-tile.active{transform:translateY(-4px);}
   .tl-item,.tl-item:nth-child(even){flex-direction:column;align-items:center;}
   .tl-side,.tl-item:nth-child(odd) .tl-side,.tl-item:nth-child(even) .tl-side{text-align:center;}
   .timeline-list::before{left:22px;transform:none;}
 }
 
 @media(max-width:480px){
-  #cards,#letter,#timeline,#videos,#love-list,#bottom,#quote-band,#wish-sky{padding-left:1rem;padding-right:1rem;}
+  #cards,#letter,#timeline,#videos,#bottom,#quote-band,#wish-sky{padding-left:1rem;padding-right:1rem;}
   #photos .section-label,#photos .section-title{padding:0 1rem;}
   .section-label{font-size:.62rem;letter-spacing:.24em;}
   .scroll-hint{margin-top:2.2rem;}
   .letter-body{font-size:1rem;line-height:1.8;}
   .quote-text{font-size:1.28rem;}
   .wish-orbits{min-height:170px;}
-  .love-grid{grid-template-columns:1fr;}
 }
 </style>
 </head>
@@ -685,16 +568,6 @@ section{position:relative;z-index:1;width:100%;}
   <div class="timeline-list" id="timeline-list"></div>
 </section>
 
-<!-- THINGS I LOVE -->
-<section id="love-list">
-  <div class="reveal">
-    <p class="section-label">A small list</p>
-    <h2 class="section-title">Things I Love About You</h2>
-  </div>
-  <div class="love-spark-layer" id="love-spark-layer"></div>
-  <div class="love-grid" id="love-grid"></div>
-</section>
-
 <!-- VIDEOS -->
 <section id="videos">
   <div class="videos-intro reveal">
@@ -784,20 +657,6 @@ const TIMELINE = [
   { emoji:"🎂", label:"Today",               desc:"Your birthday — a good day to say out loud what I feel every day." },
 ];
 
-/* ── THINGS I LOVE ───────────────────────────────────────────────────
-   Edit freely.
-   ──────────────────────────────────────────────────────────────── */
-const LOVE_ITEMS = [
-  { emoji:"😄", text:"The way your face changes when you're genuinely happy about something" },
-  { emoji:"🧠", text:"How sharp and perceptive you are — you catch things others miss" },
-  { emoji:"🤫", text:"How you care about people without needing anyone to notice" },
-  { emoji:"🌙", text:"Your quietness — it has weight and warmth, not emptiness" },
-  { emoji:"😂", text:"Your sense of humour — dry, honest, and perfectly timed" },
-  { emoji:"📚", text:"How you take things seriously when it matters, and let go when it doesn't" },
-  { emoji:"🎵", text:"Your taste — in music, in people, in small everyday things" },
-  { emoji:"🌿", text:"How steady you are. You don't scatter. You stay." },
-];
-
 /* ── WISH SKY MESSAGES ───────────────────────────────────────────────
    These lines animate in the new dynamic section.
    ──────────────────────────────────────────────────────────────── */
@@ -815,7 +674,7 @@ const WISH_LINES = [
 /* ── RELATIONSHIP START DATE ─────────────────────────────────────────
    Format: 'YYYY-MM-DD'  (for "Days Together" counter)
    ──────────────────────────────────────────────────────────────── */
-const START_DATE = '2023-02-14';
+const START_DATE = '2022-12-02';
 
 /* ================================================================
    AUTO-CODE BELOW — no edits needed beyond this point
@@ -1003,49 +862,6 @@ document.addEventListener('mousemove',e=>{
       <div class="tl-side"></div>`;
     list.appendChild(el);
   });
-})();
-
-/* BUILD LOVE TILES */
-(function(){
-  const grid=document.getElementById('love-grid');
-  LOVE_ITEMS.forEach((item,index)=>{
-    const tile=document.createElement('div');tile.className='love-tile reveal';
-    tile.style.setProperty('--i',index);
-    tile.innerHTML=`<span class="love-tile-emoji">${item.emoji}</span><p class="love-tile-text">${item.text}</p>`;
-    tile.addEventListener('click',()=>burst({clientX:window.innerWidth/2,clientY:window.innerHeight/2}));
-    grid.appendChild(tile);
-  });
-
-  const tiles=[...grid.querySelectorAll('.love-tile')];
-  if(tiles.length){
-    let activeIndex=0;
-    setInterval(()=>{
-      tiles.forEach(t=>t.classList.remove('active'));
-      tiles[activeIndex].classList.add('active');
-      activeIndex=(activeIndex+1)%tiles.length;
-    },2100);
-  }
-})();
-
-/* LOVE SECTION SPARKS */
-(function(){
-  const layer=document.getElementById('love-spark-layer');
-  if(!layer) return;
-  const sparkles=['💖','✨','💗','🌸'];
-
-  function spawnLoveSpark(){
-    const sp=document.createElement('span');
-    sp.className='love-spark';
-    sp.textContent=sparkles[Math.floor(Math.random()*sparkles.length)];
-    sp.style.left=`${Math.random()*100}%`;
-    sp.style.fontSize=`${.65+Math.random()*.75}rem`;
-    sp.style.animationDuration=`${3.2+Math.random()*2.2}s`;
-    layer.appendChild(sp);
-    setTimeout(()=>sp.remove(),6000);
-  }
-
-  for(let i=0;i<8;i++) setTimeout(spawnLoveSpark,i*260);
-  setInterval(spawnLoveSpark,720);
 })();
 
 /* BUILD VIDEOS */
