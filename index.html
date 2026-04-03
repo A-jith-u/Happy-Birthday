@@ -426,7 +426,7 @@ section{position:relative;z-index:1;width:100%;}
 
 <!-- MUSIC -->
 <button id="music-btn" title="Toggle music" onclick="toggleMusic()">🎵</button>
-<audio id="bg-music" loop autoplay>
+<audio id="bg-music" loop autoplay playsinline webkit-playsinline preload="auto">
   <!--  CHANGE MUSIC: replace src with your .mp3 path  -->
   <source src="aud.mp4" type="audio/mp4">
   <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
@@ -690,11 +690,24 @@ const START_DATE = '2022-12-02';
 window.addEventListener('load',()=>{
   const audio=document.getElementById('bg-music');
   const musicButton=document.getElementById('music-btn');
+
+  // Mobile-safe autoplay strategy:
+  // 1) try normal autoplay with sound
+  // 2) if blocked, autoplay muted (usually allowed on mobile)
+  audio.muted=false;
   audio.play().then(()=>{
     playing=true;
     musicButton.textContent='🎶';
     musicButton.classList.add('playing');
-  }).catch(()=>{});
+  }).catch(()=>{
+    audio.muted=true;
+    audio.play().then(()=>{
+      playing=true;
+      musicButton.textContent='🔈';
+      musicButton.classList.add('playing');
+    }).catch(()=>{});
+  });
+
   setTimeout(()=>{
     document.getElementById('loader').classList.add('hide');
     launchFireworks(8);
@@ -774,11 +787,21 @@ function toggleMusic(){
 
 // Try to start music after first user interaction (browser-safe pattern)
 document.addEventListener('pointerdown',()=>{
-  if(playing) return;
   const audio=document.getElementById('bg-music');
   const btn=document.getElementById('music-btn');
+
+  // If autoplay succeeded in muted mode, first tap turns sound on.
+  if(playing && audio.muted){
+    audio.muted=false;
+    btn.textContent='🎶';
+    btn.classList.add('playing');
+    return;
+  }
+
+  if(playing) return;
   audio.play().then(()=>{
     playing=true;
+    audio.muted=false;
     btn.textContent='🎶';
     btn.classList.add('playing');
   }).catch(()=>{});
