@@ -379,6 +379,7 @@ section{position:relative;z-index:1;width:100%;}
   .letter-lines{inset:2.2rem 2rem;}
   .letter-seal{right:20px;bottom:-24px;width:52px;height:52px;font-size:1.5rem;}
   .clothesline-wrap{padding-bottom:3.2rem;}
+  .rope{top:26px;}
   .polaroid-track{gap:1.8rem;padding:12px 1.4rem 2rem;}
   .polaroid-frame{width:156px;padding:8px 8px 34px;}
   .polaroid-img,.polaroid-placeholder{width:140px;height:140px;}
@@ -392,9 +393,11 @@ section{position:relative;z-index:1;width:100%;}
   .wish-sky-wrap{padding:1rem 1rem 1.4rem;}
   .wish-orbits{min-height:185px;}
   .wish-chip{font-size:.68rem;letter-spacing:.1em;padding:.66rem .9rem;}
-  .tl-item,.tl-item:nth-child(even){flex-direction:column;align-items:center;}
-  .tl-side,.tl-item:nth-child(odd) .tl-side,.tl-item:nth-child(even) .tl-side{text-align:center;}
-  .timeline-list::before{left:22px;transform:none;}
+  .timeline-list{padding-left:2.8rem;}
+  .tl-item,.tl-item:nth-child(even){flex-direction:column;align-items:flex-start;position:relative;padding-left:.35rem;}
+  .tl-dot{position:absolute;left:-2.1rem;top:.2rem;margin-top:0;}
+  .tl-side,.tl-item:nth-child(odd) .tl-side,.tl-item:nth-child(even) .tl-side{text-align:left;}
+  .timeline-list::before{left:16px;transform:none;}
 }
 
 @media(max-width:480px){
@@ -404,6 +407,9 @@ section{position:relative;z-index:1;width:100%;}
   .scroll-hint{margin-top:2.2rem;}
   .letter-body{font-size:1rem;line-height:1.8;}
   .quote-text{font-size:1.28rem;}
+  .rope{top:22px;}
+  .timeline-list{padding-left:2.45rem;}
+  .tl-dot{left:-1.9rem;}
   .wish-orbits{min-height:170px;}
 }
 </style>
