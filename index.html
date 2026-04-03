@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, Arathy 🎂</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Sacramento&family=Quicksand:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* =====================================================
+   TO ADD YOUR PHOTOS: Edit the PHOTOS array in the
+   <script> section at the bottom of this file.
+   Each entry: { src: "path/to/photo.jpg", caption: "Caption" }
+
+   TO ADD YOUR VIDEOS: Edit the VIDEOS array similarly.
+   Each entry: { src: "path/to/video.mp4", caption: "Caption" }
+
+   TO CHANGE MUSIC: Set MUSIC_SRC in the script section.
+   ===================================================== */
+
+:root {
+  --rose: #e8536a;
+  --blush: #f9c5d0;
+  --cream: #fff8f0;
+  --gold: #d4a853;
+  --deep: #2b1b2e;
+  --soft-purple: #7b4f7e;
+  --card-bg: linear-gradient(135deg,#3a1a3c,#2b1b2e);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--deep);color:var(--cream);
+  font-family:'Quicksand',sans-serif;overflow-x:hidden;
+  cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ctext y='24' font-size='22'%3E🌸%3C/text%3E%3C/svg%3E") 16 16,auto;
+}
+
+/* LOADER */
+#loader{
+  position:fixed;inset:0;z-index:9999;background:var(--deep);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  transition:opacity 1s ease,transform 1s ease;
+}
+#loader.hide{opacity:0;pointer-events:none;transform:scale(1.04);}
+.loader-heart{font-size:5rem;animation:heartbeat 0.7s ease infinite;margin-bottom:1.2rem;}
+@keyframes heartbeat{0%,100%{transform:scale(1)}50%{transform:scale(1.38)}}
+.loader-text{font-family:'Sacramento',cursive;font-size:3rem;color:var(--blush);opacity:0;animation:fadeUp .7s ease .5s forwards;}
+.loader-sub{font-size:.8rem;color:var(--gold);letter-spacing:.3em;text-transform:uppercase;margin-top:.6rem;opacity:0;animation:fadeUp .7s ease 1s forwards;}
+.loader-progress{width:240px;height:3px;background:rgba(255,255,255,.08);border-radius:2px;margin-top:2.5rem;overflow:hidden;}
+.loader-bar{height:100%;background:linear-gradient(90deg,var(--rose),var(--gold));border-radius:2px;animation:loadbar 2.8s cubic-bezier(.4,0,.2,1) forwards;}
+@keyframes loadbar{from{width:0}to{width:100%}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+/* AMBIENT */
+.floater{position:fixed;pointer-events:none;z-index:0;animation:drift linear infinite;opacity:.15;}
+@keyframes drift{from{transform:translateY(108vh) rotate(0deg);opacity:.15}to{transform:translateY(-8vh) rotate(400deg);opacity:0}}
+.petal{position:fixed;pointer-events:none;z-index:0;opacity:.2;animation:petalFall linear infinite;}
+@keyframes petalFall{from{transform:translateY(-5vh) rotate(0deg) translateX(0)}to{transform:translateY(108vh) rotate(600deg) translateX(50px)}}
+
+/* MUSIC BTN */
+#music-btn{
+  position:fixed;bottom:2rem;right:2rem;z-index:1000;
+  width:56px;height:56px;border-radius:50%;
+  background:linear-gradient(135deg,var(--rose),var(--soft-purple));
+  border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.5rem;
+  box-shadow:0 4px 24px rgba(232,83,106,.5);transition:transform .3s,box-shadow .3s;
+  animation:pulseRing 2s ease infinite;
+}
+#music-btn:hover{transform:scale(1.12);box-shadow:0 6px 36px rgba(232,83,106,.75);}
+@keyframes pulseRing{
+  0%,100%{box-shadow:0 4px 24px rgba(232,83,106,.5),0 0 0 0 rgba(232,83,106,.35);}
+  50%{box-shadow:0 4px 24px rgba(232,83,106,.5),0 0 0 16px rgba(232,83,106,0);}
+}
+#music-btn.playing{animation:spinBtn 4s linear infinite;}
+@keyframes spinBtn{to{transform:rotate(360deg);}}
+
+/* STARS */
+.stars{position:absolute;inset:0;pointer-events:none;}
+.star{position:absolute;width:2px;height:2px;background:white;border-radius:50%;animation:twinkle 2s ease infinite;}
+@keyframes twinkle{0%,100%{opacity:.2}50%{opacity:1}}
+
+/* HERO */
+#hero{
+  min-height:100vh;width:100%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+  background:radial-gradient(ellipse at 55% 40%,#50184a 0%,#2b1b2e 65%);
+}
+.hero-content{
+  text-align:center;z-index:1;padding:2rem;
+  opacity:0;transform:translateY(36px);
+  animation:heroReveal 1s ease 3.2s forwards;
+}
+@keyframes heroReveal{to{opacity:1;transform:none;}}
+.hero-eyebrow{font-family:'Cormorant Garamond',serif;font-size:.95rem;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);margin-bottom:1.6rem;}
+.hero-name{font-family:'Sacramento',cursive;font-size:clamp(4rem,12vw,9rem);color:var(--blush);line-height:.95;text-shadow:0 0 80px rgba(249,197,208,.35);margin-bottom:.4rem;}
+.hero-wish{font-family:'Dancing Script',cursive;font-size:clamp(1.8rem,4vw,3.2rem);color:var(--rose);margin-bottom:2rem;}
+.hero-date{font-size:.8rem;letter-spacing:.3em;color:rgba(255,248,240,.4);text-transform:uppercase;}
+.scroll-hint{margin-top:3.5rem;display:flex;flex-direction:column;align-items:center;gap:.4rem;font-size:.7rem;letter-spacing:.25em;color:rgba(255,255,255,.3);text-transform:uppercase;}
+.scroll-arrow{animation:bounce 1.5s ease infinite;font-size:1rem;}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(9px)}}
+
+/* BALLOON */
+.balloon{position:absolute;bottom:-30px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;animation:floatUp ease-in infinite;opacity:.85;}
+.balloon::after{content:'';position:absolute;bottom:-24px;left:50%;transform:translateX(-50%);width:1px;height:24px;background:rgba(255,255,255,.35);}
+@keyframes floatUp{0%{transform:translateY(0) rotate(-6deg);}33%{transform:translateY(-80px) rotate(6deg);}66%{transform:translateY(-180px) rotate(-4deg);}100%{transform:translateY(-115vh) rotate(5deg);opacity:0;}}
+
+/* SHARED SECTION */
+section{position:relative;z-index:1;width:100%;}
+.section-label{font-size:.72rem;letter-spacing:.38em;text-transform:uppercase;color:var(--gold);margin-bottom:.6rem;}
+.section-title{font-family:'Dancing Script',cursive;font-size:clamp(2.6rem,5vw,4.5rem);color:var(--blush);line-height:1.05;margin-bottom:1rem;}
+
+/* CARDS */
+#cards{padding:7rem 4rem;background:linear-gradient(180deg,var(--deep) 0%,#1a0d1c 100%);text-align:center;}
+.cards-intro{margin-bottom:4rem;}
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.8rem;max-width:1500px;margin:0 auto;}
+.wish-card{background:var(--card-bg);border:1px solid rgba(212,168,83,.18);border-radius:22px;padding:2.8rem 2.2rem;position:relative;overflow:hidden;cursor:pointer;transition:transform .4s ease,box-shadow .4s ease;text-align:center;}
+.wish-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(232,83,106,.08),transparent 55%);opacity:0;transition:opacity .4s;}
+.wish-card:hover{transform:translateY(-10px) rotate(.8deg);box-shadow:0 22px 65px rgba(232,83,106,.22);}
+.wish-card:hover::before{opacity:1;}
+.card-emoji{font-size:3rem;margin-bottom:1.1rem;display:block;}
+.card-title{font-family:'Dancing Script',cursive;font-size:1.7rem;color:var(--rose);margin-bottom:.8rem;}
+.card-text{font-family:'Cormorant Garamond',serif;font-size:1.08rem;color:rgba(255,248,240,.78);line-height:1.75;font-style:italic;}
+/* flip */
+.flip-card{perspective:1000px;}
+.flip-inner{position:relative;transition:transform .75s cubic-bezier(.4,2,.55,.44);transform-style:preserve-3d;}
+.flip-card:hover .flip-inner{transform:rotateY(180deg);}
+.flip-front,.flip-back{backface-visibility:hidden;border-radius:22px;padding:2.8rem 2.2rem;text-align:center;background:var(--card-bg);border:1px solid rgba(212,168,83,.18);}
+.flip-back{position:absolute;inset:0;transform:rotateY(180deg);background:linear-gradient(135deg,#4e1a50,#2b1b2e);display:flex;align-items:center;justify-content:center;flex-direction:column;}
+.flip-hint{font-size:.68rem;letter-spacing:.2em;color:var(--gold);margin-top:1rem;opacity:.65;}
+
+/* LETTER */
+#letter{padding:7rem 4rem;background:radial-gradient(ellipse at 30% 60%,#3a1242 0%,var(--deep) 65%);display:flex;flex-direction:column;align-items:center;}
+.letter-outer{max-width:860px;width:100%;}
+.letter-wrap{background:var(--cream);color:#2b1b2e;border-radius:3px;padding:5rem 5rem;position:relative;box-shadow:0 40px 100px rgba(0,0,0,.55),0 0 0 1px rgba(212,168,83,.25);transform:rotate(-.4deg);}
+.letter-wrap::before{content:'';position:absolute;top:0;left:0;right:0;height:7px;background:repeating-linear-gradient(90deg,var(--rose) 0,var(--rose) 12px,var(--gold) 12px,var(--gold) 24px);border-radius:3px 3px 0 0;}
+.letter-lines{position:absolute;inset:3rem 5rem;pointer-events:none;z-index:0;background:repeating-linear-gradient(transparent,transparent 31px,rgba(212,168,83,.18) 31px,rgba(212,168,83,.18) 32px);}
+.letter-content{position:relative;z-index:1;}
+.letter-date{font-family:'Cormorant Garamond',serif;font-size:.88rem;color:var(--soft-purple);letter-spacing:.1em;margin-bottom:1.8rem;}
+.letter-dear{font-family:'Dancing Script',cursive;font-size:2rem;color:var(--rose);margin-bottom:1.8rem;}
+.letter-body{font-family:'Cormorant Garamond',serif;font-size:1.18rem;line-height:2.1;color:#3a2040;}
+.letter-body p{margin-bottom:1.4rem;}
+.letter-sign{font-family:'Sacramento',cursive;font-size:2.4rem;color:var(--rose);margin-top:2rem;text-align:right;}
+.letter-seal{position:absolute;bottom:-30px;right:55px;width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,var(--rose),#a02848);display:flex;align-items:center;justify-content:center;font-size:1.8rem;box-shadow:0 6px 24px rgba(232,83,106,.5);transform:rotate(18deg);}
+
+/* QUOTE */
+#quote-band{padding:5rem 4rem;background:linear-gradient(135deg,#4a1942,#2b1b2e);text-align:center;}
+.quote-text{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1.5rem,3vw,2.4rem);color:var(--blush);max-width:900px;margin:0 auto;line-height:1.65;position:relative;}
+.quote-text::before{content:'"';font-size:5rem;line-height:0;vertical-align:-1.2rem;color:var(--rose);opacity:.5;margin-right:.3rem;font-family:'Sacramento',cursive;}
+.quote-attr{font-family:'Dancing Script',cursive;font-size:1.3rem;color:var(--gold);margin-top:1.2rem;}
+
+/* POLAROIDS */
+#photos{padding:6rem 0 5rem;background:linear-gradient(180deg,#1a0d1c,#2b1b2e);text-align:center;overflow:hidden;}
+#photos .section-label,#photos .section-title{padding:0 4rem;}
+.clothesline-wrap{position:relative;margin-top:3.5rem;padding-bottom:5rem;overflow:hidden;}
+.rope{position:absolute;top:50px;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent 0%,#8b6914 3%,#d4a853 50%,#8b6914 97%,transparent 100%);z-index:2;pointer-events:none;}
+.polaroid-track{display:flex;gap:3.5rem;padding:12px 5rem 3rem;will-change:transform;}
+.polaroid-item{flex-shrink:0;position:relative;transform-origin:top center;transition:transform .35s ease,box-shadow .35s ease;cursor:default;}
+.polaroid-item:nth-child(odd){transform:rotate(-5deg) translateY(18px);}
+.polaroid-item:nth-child(even){transform:rotate(4.5deg) translateY(8px);}
+.polaroid-item:nth-child(3n){transform:rotate(-2deg) translateY(24px);}
+.polaroid-item:hover{transform:rotate(0deg) scale(1.07) translateY(-14px) !important;z-index:20;}
+.clip-icon{position:absolute;top:-16px;left:50%;transform:translateX(-50%);z-index:5;font-size:1.5rem;}
+.string-line{position:absolute;top:-16px;left:50%;transform:translateX(-50%);width:2px;height:16px;background:rgba(180,140,60,.65);z-index:4;}
+.polaroid-frame{background:#fefcf8;padding:10px 10px 44px;box-shadow:0 10px 36px rgba(0,0,0,.45),0 2px 8px rgba(0,0,0,.2);border-radius:2px;width:200px;}
+.polaroid-img{width:180px;height:180px;object-fit:cover;display:block;}
+.polaroid-placeholder{width:180px;height:180px;background:linear-gradient(135deg,#c0a0be,#957095);display:flex;align-items:center;justify-content:center;font-size:2.5rem;color:rgba(255,255,255,.5);}
+.polaroid-caption{font-family:'Dancing Script',cursive;font-size:1rem;color:#5a3060;text-align:center;margin-top:8px;line-height:1.3;padding:0 4px;}
+
+/* TIMELINE */
+#timeline{padding:7rem 4rem;background:var(--deep);text-align:center;}
+.timeline-list{max-width:960px;margin:4rem auto 0;position:relative;}
+.timeline-list::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:2px;transform:translateX(-50%);background:linear-gradient(180deg,var(--rose),var(--gold),var(--rose));}
+.tl-item{display:flex;gap:3rem;align-items:flex-start;margin-bottom:3.5rem;position:relative;}
+.tl-item:nth-child(even){flex-direction:row-reverse;}
+.tl-side{flex:1;}
+.tl-item:nth-child(odd) .tl-side{text-align:right;}
+.tl-item:nth-child(even) .tl-side{text-align:left;}
+.tl-dot{flex-shrink:0;width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--rose),var(--gold));display:flex;align-items:center;justify-content:center;font-size:1.2rem;position:relative;z-index:1;box-shadow:0 0 0 6px rgba(232,83,106,.15);margin-top:.2rem;}
+.tl-label{font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;}
+.tl-desc{font-family:'Cormorant Garamond',serif;font-size:1.08rem;font-style:italic;color:rgba(255,248,240,.75);line-height:1.65;}
+
+/* LOVE TILES */
+#love-list{
+  padding:7rem 4rem;
+  background:radial-gradient(ellipse at 70% 50%,#3a1242 0%,var(--deep) 65%);
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
+}
+#love-list::before,
+#love-list::after{
+  content:'';
+  position:absolute;
+  border-radius:50%;
+  filter:blur(6px);
+  pointer-events:none;
+  z-index:0;
+}
+#love-list::before{
+  width:420px;height:420px;
+  left:-140px;top:20px;
+  background:radial-gradient(circle,rgba(232,83,106,.2),transparent 68%);
+  animation:loveAura 11s ease-in-out infinite alternate;
+}
+#love-list::after{
+  width:360px;height:360px;
+  right:-90px;bottom:10px;
+  background:radial-gradient(circle,rgba(212,168,83,.16),transparent 70%);
+  animation:loveAura 12s ease-in-out infinite alternate-reverse;
+}
+#love-list > .reveal,#love-list > .love-grid{position:relative;z-index:2;}
+.love-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:1.5rem;
+  max-width:1500px;
+  margin:3.5rem auto 0;
+  perspective:1200px;
+}
+.love-tile{
+  background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.02));
+  border:1px solid rgba(249,197,208,.16);
+  border-radius:18px;
+  padding:2rem 1.6rem;
+  text-align:center;
+  transition:background .35s,transform .35s,border-color .35s,box-shadow .35s;
+  cursor:default;
+  position:relative;
+  overflow:hidden;
+  transform-style:preserve-3d;
+  box-shadow:0 12px 36px rgba(0,0,0,.28);
+}
+.love-tile::before{
+  content:'';
+  position:absolute;
+  inset:-40%;
+  background:conic-gradient(from 220deg,rgba(232,83,106,.22),transparent 30%,rgba(212,168,83,.18),transparent 66%,rgba(232,83,106,.2));
+  opacity:0;
+  transition:opacity .45s ease;
+  animation:tileSpin 8s linear infinite;
+}
+.love-tile::after{
+  content:'';
+  position:absolute;
+  top:0;left:-130%;
+  width:55%;height:100%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.22),transparent);
+  transform:skewX(-18deg);
+  transition:left .6s ease;
+}
+.love-tile:hover,
+.love-tile.active{
+  background:linear-gradient(160deg,rgba(232,83,106,.16),rgba(255,255,255,.02));
+  border-color:rgba(232,83,106,.45);
+  transform:translateY(-8px) rotateX(5deg);
+  box-shadow:0 24px 56px rgba(232,83,106,.2);
+}
+.love-tile:hover::before,
+.love-tile.active::before{opacity:.65;}
+.love-tile:hover::after,
+.love-tile.active::after{left:130%;}
+.love-tile-emoji{
+  font-size:2.4rem;
+  margin-bottom:.8rem;
+  display:block;
+  transform:translateZ(24px);
+  animation:emojiFloat 2.8s ease-in-out infinite;
+}
+.love-tile-text{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1rem;
+  font-style:italic;
+  color:rgba(255,248,240,.78);
+  line-height:1.6;
+  transform:translateZ(18px);
+}
+.love-tile.visible{
+  animation:loveRise .8s cubic-bezier(.2,.65,.2,1) both;
+  animation-delay:calc(var(--i,0) * 85ms);
+}
+.love-spark-layer{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;}
+.love-spark{
+  position:absolute;
+  bottom:-16px;
+  opacity:0;
+  animation:loveSparkRise linear forwards;
+}
+@keyframes loveAura{from{transform:translateY(0) scale(1)}to{transform:translateY(26px) scale(1.08)}}
+@keyframes tileSpin{to{transform:rotate(360deg)}}
+@keyframes emojiFloat{0%,100%{transform:translateY(0) translateZ(24px)}50%{transform:translateY(-7px) translateZ(24px)}}
+@keyframes loveRise{from{opacity:0;transform:translateY(26px) scale(.95)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes loveSparkRise{0%{transform:translateY(0) rotate(0deg) scale(.8);opacity:0}15%{opacity:.85}100%{transform:translateY(-240px) rotate(30deg) scale(1.12);opacity:0}}
+
+/* VIDEOS */
+#videos{padding:7rem 4rem;background:linear-gradient(180deg,#1a0d1c 0%,var(--deep) 100%);text-align:center;}
+.videos-intro{margin-bottom:3.5rem;}
+.videos-showcase{
+  position:relative;
+  max-width:1200px;
+  margin:0 auto;
+  padding:2.2rem;
+  border-radius:28px;
+  border:1px solid rgba(249,197,208,.18);
+  background:
+    radial-gradient(circle at 10% 18%,rgba(232,83,106,.18),transparent 45%),
+    radial-gradient(circle at 86% 30%,rgba(212,168,83,.18),transparent 38%),
+    linear-gradient(145deg,rgba(255,255,255,.04),rgba(255,255,255,.01));
+  box-shadow:0 35px 80px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.02);
+}
+.videos-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:2rem;max-width:1000px;margin:0 auto;
+  align-items:start;
+}
+.video-card{
+  position:relative;
+  background:linear-gradient(165deg,rgba(255,255,255,.07),rgba(255,255,255,.02));
+  border:1px solid rgba(212,168,83,.22);
+  border-radius:22px;
+  padding:1rem 1rem 1.15rem;
+  box-shadow:0 18px 42px rgba(0,0,0,.45);
+  transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease;
+}
+.video-card:hover{
+  transform:translateY(-8px) scale(1.01);
+  border-color:rgba(232,83,106,.46);
+  box-shadow:0 30px 62px rgba(232,83,106,.22);
+}
+.video-card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:.8rem;gap:.8rem;}
+.video-chip{
+  font-size:.66rem;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  padding:.34rem .66rem;
+  border-radius:999px;
+  color:var(--blush);
+  border:1px solid rgba(232,83,106,.44);
+  background:rgba(232,83,106,.18);
+}
+.video-index{
+  font-family:'Dancing Script',cursive;
+  font-size:1.45rem;
+  color:var(--gold);
+}
+/* 9:16 reel frame */
+.video-slot{
+  background:#20102a;
+  border:1.5px solid rgba(212,168,83,.24);
+  border-radius:18px;
+  aspect-ratio:9/16;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  gap:1rem;position:relative;overflow:hidden;
+  transition:border-color .3s,background .3s,transform .35s;
+  max-width:360px;margin:0 auto;width:100%;
+}
+.video-slot::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg,rgba(255,255,255,.12),transparent 32%,transparent 72%,rgba(0,0,0,.34));
+  pointer-events:none;
+}
+.video-slot:hover{border-color:rgba(232,83,106,.45);transform:scale(1.015);}
+.vs-icon{font-size:3.5rem;opacity:.45;}
+.vs-label{font-size:.82rem;letter-spacing:.15em;color:rgba(255,248,240,.3);text-transform:uppercase;text-align:center;padding:0 1.5rem;}
+.vs-reel-tag{position:absolute;top:14px;right:14px;background:rgba(232,83,106,.22);border:1px solid rgba(232,83,106,.4);color:var(--rose);font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;padding:.3rem .7rem;border-radius:20px;}
+.video-slot video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:16px;}
+.video-caption{
+  margin-top:.9rem;
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.03rem;
+  font-style:italic;
+  color:rgba(255,248,240,.86);
+  line-height:1.45;
+}
+
+/* WISH SKY */
+#wish-sky{
+  padding:6.5rem 4rem;
+  background:
+    radial-gradient(circle at 20% 10%,rgba(232,83,106,.2),transparent 35%),
+    radial-gradient(circle at 85% 75%,rgba(212,168,83,.16),transparent 40%),
+    linear-gradient(180deg,#210f2a 0%,#2b1b2e 100%);
+  text-align:center;
+  overflow:hidden;
+}
+.wish-sky-wrap{
+  max-width:1200px;
+  margin:0 auto;
+  border:1px solid rgba(249,197,208,.16);
+  border-radius:26px;
+  padding:1.6rem 1.6rem 2.2rem;
+  background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.015));
+  box-shadow:0 26px 70px rgba(0,0,0,.4);
+}
+.wish-ticker{
+  overflow:hidden;
+  border:1px solid rgba(212,168,83,.24);
+  border-radius:999px;
+  background:rgba(0,0,0,.18);
+  margin-top:1.1rem;
+}
+.wish-ticker-track{
+  display:flex;
+  width:max-content;
+  animation:wishTicker 22s linear infinite;
+  will-change:transform;
+}
+.wish-chip{
+  padding:.75rem 1.1rem;
+  font-size:.78rem;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:rgba(255,248,240,.85);
+  white-space:nowrap;
+}
+@keyframes wishTicker{
+  from{transform:translateX(0)}
+  to{transform:translateX(-50%)}
+}
+.wish-orbits{
+  position:relative;
+  min-height:230px;
+  margin-top:1.7rem;
+  overflow:hidden;
+  border-radius:20px;
+  background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.01));
+}
+.wish-bubble{
+  position:absolute;
+  bottom:-40px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:rgba(255,248,240,.92);
+  font-family:'Dancing Script',cursive;
+  text-shadow:0 4px 12px rgba(0,0,0,.45);
+  pointer-events:none;
+  animation-name:riseBubble;
+  animation-timing-function:linear;
+  animation-iteration-count:1;
+}
+@keyframes riseBubble{
+  0%{transform:translateY(0) rotate(0deg);opacity:0}
+  12%{opacity:.95}
+  100%{transform:translateY(-290px) rotate(10deg);opacity:0}
+}
+
+
+/* BOTTOM */
+#bottom{padding:6rem 4rem 9rem;background:radial-gradient(ellipse at 50% 90%,#501850 0%,var(--deep) 65%);text-align:center;}
+.bottom-heart{font-size:4rem;display:inline-block;animation:heartbeat 1s ease infinite;margin-bottom:1.5rem;}
+.bottom-title{font-family:'Sacramento',cursive;font-size:clamp(2.8rem,7vw,6rem);color:var(--blush);margin-bottom:.8rem;}
+.bottom-sub{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-style:italic;color:var(--gold);letter-spacing:.04em;margin-bottom:3.5rem;}
+.counter-wrap{display:inline-flex;gap:3rem;flex-wrap:wrap;justify-content:center;}
+.counter-box{display:flex;flex-direction:column;align-items:center;background:rgba(255,255,255,.05);border:1px solid rgba(212,168,83,.2);border-radius:14px;padding:1.4rem 2.4rem;}
+.counter-num{font-family:'Dancing Script',cursive;font-size:2.8rem;color:var(--rose);}
+.counter-lbl{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,248,240,.45);margin-top:.3rem;}
+
+/* FX */
+.firework{position:fixed;pointer-events:none;z-index:9500;}
+.firework-spark{position:absolute;width:4px;height:4px;border-radius:50%;animation:sparkFly .9s ease forwards;}
+@keyframes sparkFly{from{transform:translate(0,0) scale(1);opacity:1}to{transform:translate(var(--tx),var(--ty)) scale(0);opacity:0}}
+.confetti-p{position:fixed;pointer-events:none;z-index:9998;width:8px;height:8px;border-radius:2px;animation:confettiFall 1.3s ease forwards;}
+@keyframes confettiFall{from{transform:translateY(0) rotate(0);opacity:1}to{transform:translateY(220px) rotate(720deg);opacity:0}}
+.sparkle{position:fixed;pointer-events:none;z-index:9000;border-radius:50%;animation:sparkleOut .6s ease forwards;}
+@keyframes sparkleOut{from{transform:scale(1);opacity:.75}to{transform:scale(0) translateY(-22px);opacity:0}}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(42px);transition:opacity .85s ease,transform .85s ease;}
+.reveal.visible{opacity:1;transform:none;}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-thumb{background:var(--rose);border-radius:3px;}
+::-webkit-scrollbar-track{background:transparent;}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  #cards,#letter,#timeline,#videos,#love-list,#bottom,#quote-band,#wish-sky{padding-left:1.5rem;padding-right:1.5rem;}
+  #photos .section-label,#photos .section-title{padding:0 1.5rem;}
+  #hero{min-height:100svh;}
+  .hero-content{padding:1.5rem .9rem;}
+  .hero-eyebrow{font-size:.72rem;letter-spacing:.25em;}
+  .hero-date{font-size:.65rem;letter-spacing:.2em;}
+  .cards-grid{grid-template-columns:1fr;gap:1.2rem;}
+  .wish-card,.flip-front,.flip-back{padding:2rem 1.4rem;}
+  .letter-wrap{padding:3.5rem 2rem;}
+  .letter-lines{inset:2.2rem 2rem;}
+  .letter-seal{right:20px;bottom:-24px;width:52px;height:52px;font-size:1.5rem;}
+  .clothesline-wrap{padding-bottom:3.2rem;}
+  .polaroid-track{gap:1.8rem;padding:12px 1.4rem 2rem;}
+  .polaroid-frame{width:156px;padding:8px 8px 34px;}
+  .polaroid-img,.polaroid-placeholder{width:140px;height:140px;}
+  .counter-wrap{gap:1rem;}
+  .counter-box{padding:1rem 1.2rem;min-width:96px;}
+  #music-btn{width:48px;height:48px;right:1rem;bottom:1rem;font-size:1.25rem;}
+  .videos-showcase{padding:1rem;border-radius:20px;}
+  .videos-grid{grid-template-columns:1fr;gap:1.3rem;}
+  .video-card{padding:.8rem .8rem 1rem;}
+  .video-caption{font-size:.95rem;}
+  .wish-sky-wrap{padding:1rem 1rem 1.4rem;}
+  .wish-orbits{min-height:185px;}
+  .wish-chip{font-size:.68rem;letter-spacing:.1em;padding:.66rem .9rem;}
+  .love-grid{gap:1rem;margin-top:2rem;}
+  .love-tile{padding:1.4rem 1.1rem;}
+  .love-tile:hover,.love-tile.active{transform:translateY(-4px);}
+  .tl-item,.tl-item:nth-child(even){flex-direction:column;align-items:center;}
+  .tl-side,.tl-item:nth-child(odd) .tl-side,.tl-item:nth-child(even) .tl-side{text-align:center;}
+  .timeline-list::before{left:22px;transform:none;}
+}
+
+@media(max-width:480px){
+  #cards,#letter,#timeline,#videos,#love-list,#bottom,#quote-band,#wish-sky{padding-left:1rem;padding-right:1rem;}
+  #photos .section-label,#photos .section-title{padding:0 1rem;}
+  .section-label{font-size:.62rem;letter-spacing:.24em;}
+  .scroll-hint{margin-top:2.2rem;}
+  .letter-body{font-size:1rem;line-height:1.8;}
+  .quote-text{font-size:1.28rem;}
+  .wish-orbits{min-height:170px;}
+  .love-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-heart">💝</div>
+  <div class="loader-text">Happy Birthday, Arathy</div>
+  <div class="loader-sub">Made with love · Adithyan V</div>
+  <div class="loader-progress"><div class="loader-bar"></div></div>
+</div>
+
+<!-- MUSIC -->
+<button id="music-btn" title="Toggle music" onclick="toggleMusic()">🎵</button>
+<audio id="bg-music" loop autoplay>
+  <!--  CHANGE MUSIC: replace src with your .mp3 path  -->
+  <source src="aud.mp4" type="audio/mp4">
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<div class="stars" id="stars"></div>
+
+<!-- HERO -->
+<section id="hero">
+  <div id="balloons-container"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Adithyan V · April 3rd</p>
+    <h1 class="hero-name">Arathy</h1>
+    <h2 class="hero-wish">Happy Birthday 🌹</h2>
+    <p class="hero-date">The day the world got a little brighter</p>
+    <div class="scroll-hint"><span>Scroll</span><span class="scroll-arrow">↓</span></div>
+  </div>
+</section>
+
+<!-- WISH CARDS -->
+<section id="cards">
+  <div class="cards-intro reveal">
+    <p class="section-label">Just for you</p>
+    <h2 class="section-title">Birthday Wishes</h2>
+  </div>
+  <div class="cards-grid">
+    <div class="wish-card reveal" onclick="burst(event)">
+      <span class="card-emoji">🌸</span>
+      <div class="card-title">Another Beautiful Year</div>
+      <p class="card-text">May this year carry you gently through everything it brings — and leave you with more joy than you started with.</p>
+    </div>
+    <div class="wish-card flip-card reveal">
+      <div class="flip-inner">
+        <div class="flip-front">
+          <span class="card-emoji">✨</span>
+          <div class="card-title">Your Light</div>
+          <p class="card-text">You have this way of making every room feel warmer just by being in it.</p>
+          <p class="flip-hint">Hover ✨</p>
+        </div>
+        <div class="flip-back">
+          <span class="card-emoji">💫</span>
+          <p class="card-text" style="color:var(--blush)">There's a version of the world without you in it — and I'm so glad I'll never have to live there.</p>
+        </div>
+      </div>
+    </div>
+    <div class="wish-card reveal" onclick="burst(event)">
+      <span class="card-emoji">🎂</span>
+      <div class="card-title">Celebrate Today</div>
+      <p class="card-text">Today is yours — every laugh, every bite of cake, every small lovely moment. Enjoy all of it, fully.</p>
+    </div>
+    <div class="wish-card reveal" onclick="burst(event)">
+      <span class="card-emoji">🌙</span>
+      <div class="card-title">Peaceful Days Ahead</div>
+      <p class="card-text">Here's to a year where things fall into place, where rest finds you, and where good things keep showing up.</p>
+    </div>
+    <div class="wish-card flip-card reveal">
+      <div class="flip-inner">
+        <div class="flip-front">
+          <span class="card-emoji">💕</span>
+          <div class="card-title">You & Me</div>
+          <p class="card-text">Every day spent with you feels like a quiet sort of luck I don't take for granted.</p>
+          <p class="flip-hint">Hover 💕</p>
+        </div>
+        <div class="flip-back">
+          <span class="card-emoji">❤️</span>
+          <p class="card-text" style="color:var(--blush)">I'd pick you in every version of every story I was ever given the chance to be part of.</p>
+        </div>
+      </div>
+    </div>
+    <div class="wish-card reveal" onclick="burst(event)">
+      <span class="card-emoji">🥂</span>
+      <div class="card-title">To Many More</div>
+      <p class="card-text">May every birthday after this one bring more of what makes you happy — and may I always be there beside you.</p>
+    </div>
+    <div class="wish-card reveal" onclick="burst(event)">
+      <span class="card-emoji">🌺</span>
+      <div class="card-title">You Deserve It All</div>
+      <p class="card-text">Everything wonderful that comes your way — you've earned it. Don't let anyone convince you otherwise.</p>
+    </div>
+    <div class="wish-card flip-card reveal">
+      <div class="flip-inner">
+        <div class="flip-front">
+          <span class="card-emoji">⭐</span>
+          <div class="card-title">Always Growing</div>
+          <p class="card-text">Watching you grow into yourself — quietly, steadily — is one of my favourite things to witness.</p>
+          <p class="flip-hint">Hover ⭐</p>
+        </div>
+        <div class="flip-back">
+          <span class="card-emoji">🌟</span>
+          <p class="card-text" style="color:var(--blush)">The best version of you isn't behind you. She's still being written, and she is going to be extraordinary.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LETTER -->
+<section id="letter">
+  <div class="reveal" style="text-align:center;margin-bottom:2.5rem;">
+    <p class="section-label">From my heart</p>
+    <h2 class="section-title">A Letter for Arathy</h2>
+  </div>
+  <div class="letter-outer reveal">
+    <div class="letter-wrap">
+      <div class="letter-lines"></div>
+      <div class="letter-content">
+        <p class="letter-date">April 3rd, 2026</p>
+        <p class="letter-dear">Dear Arathy,</p>
+        <div class="letter-body">
+          <p>I've been thinking about how to say this properly — and I think the honest answer is that some feelings don't fit neatly into words. But I'll try anyway, because you deserve the attempt.</p>
+          <p>You are someone I think about when something good happens, and also when something doesn't. You're the first person I want to tell things to. That's not a small thing. That's actually everything.</p>
+          <p>What I love about you isn't one big thing — it's a hundred small ones. The way you think. The way you laugh. The way you notice details that other people walk past. The way you care, quietly and without making a performance of it.</p>
+          <p>On your birthday, I don't want to make it about grand gestures. I just want you to know: being close to you is something I don't take lightly. You are genuinely one of the best parts of my life.</p>
+          <p>Have a wonderful day, Arathy. You deserve every bit of it.</p>
+        </div>
+        <p class="letter-sign">Yours, Adithyan 💌</p>
+      </div>
+      <div class="letter-seal">💌</div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<section id="quote-band">
+  <p class="quote-text reveal">In all the world, there is no heart for me like yours. In all the world, there is no love for you like mine.</p>
+  <p class="quote-attr reveal">— Maya Angelou</p>
+</section>
+
+<!-- POLAROIDS -->
+<section id="photos">
+  <p class="section-label reveal">Our little world</p>
+  <h2 class="section-title reveal">Our Memories</h2>
+  <div class="clothesline-wrap">
+    <div class="rope"></div>
+    <div class="polaroid-track" id="polaroid-track"></div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section id="timeline">
+  <div class="reveal">
+    <p class="section-label">How it happened</p>
+    <h2 class="section-title">Our Story</h2>
+  </div>
+  <div class="timeline-list" id="timeline-list"></div>
+</section>
+
+<!-- THINGS I LOVE -->
+<section id="love-list">
+  <div class="reveal">
+    <p class="section-label">A small list</p>
+    <h2 class="section-title">Things I Love About You</h2>
+  </div>
+  <div class="love-spark-layer" id="love-spark-layer"></div>
+  <div class="love-grid" id="love-grid"></div>
+</section>
+
+<!-- VIDEOS -->
+<section id="videos">
+  <div class="videos-intro reveal">
+    <p class="section-label">Moments in motion</p>
+    <h2 class="section-title">Our Reels</h2>
+  </div>
+  <div class="videos-showcase reveal">
+    <div class="videos-grid" id="videos-grid"></div>
+  </div>
+</section>
+
+<!-- WISH SKY -->
+<section id="wish-sky">
+  <div class="reveal">
+    <p class="section-label">One more surprise</p>
+    <h2 class="section-title">Sky of Wishes</h2>
+  </div>
+  <div class="wish-sky-wrap reveal">
+    <div class="wish-ticker" aria-hidden="true">
+      <div class="wish-ticker-track" id="wish-ticker-track"></div>
+    </div>
+    <div class="wish-orbits" id="wish-orbits"></div>
+  </div>
+</section>
+
+<!-- BOTTOM -->
+<section id="bottom">
+  <div class="bottom-heart">💗</div>
+  <h2 class="bottom-title reveal">Always loved.</h2>
+  <p class="bottom-sub reveal">Happy Birthday Arathy — from Adithyan 🌹</p>
+  <div class="counter-wrap reveal">
+    <div class="counter-box"><span class="counter-num" id="cnt-days">—</span><span class="counter-lbl">Days Together</span></div>
+    <div class="counter-box"><span class="counter-num">∞</span><span class="counter-lbl">Memories</span></div>
+    <div class="counter-box"><span class="counter-num">1</span><span class="counter-lbl">You</span></div>
+  </div>
+</section>
+
+<!-- ================================================================
+  ██  CUSTOMISE YOUR CONTENT BELOW  ██
+================================================================ -->
+<script>
+
+/* ── MUSIC ──────────────────────────────────────────────────────────
+   Replace with your .mp3 path or URL, e.g.: "our-song.mp3"
+   ──────────────────────────────────────────────────────────────── */
+// (audio src is set in the <audio> tag above — edit the <source src="">)
+
+/* ── PHOTOS ─────────────────────────────────────────────────────────
+   Add real photo paths, e.g.: { src: "photos/pic1.jpg", caption: "..." }
+   Leave src:"" to show a placeholder heart.
+   ──────────────────────────────────────────────────────────────── */
+const PHOTOS = [
+  { src: "1.jpeg", caption: "Day one 🌸" },
+  { src: "2.jpeg", caption: "That smile 💕" },
+  { src: "3.jpeg", caption: "Golden hour ✨" },
+  { src: "4.jpeg", caption: "Just us 💑" },
+  { src: "5.jpeg", caption: "Your laugh 🥰" },
+  { src: "6.jpeg", caption: "Favourite day 🌹" },
+  { src: "7.jpeg", caption: "Late evenings 🌙" },
+  { src: "8.jpeg", caption: "Best memory 💫" },
+  { src: "9.jpeg", caption: "Always 💝" },
+  { src: "10.jpeg", caption: "& forever 🎀" },
+  { src: "11.jpeg", caption: "Our world 🌍" },
+  { src: "12.jpeg", caption: "Happy 🎉" },
+  { src: "13.jpeg", caption: "You and me ❤️" },
+];
+
+/* ── VIDEOS ──────────────────────────────────────────────────────────
+   Add real video paths, e.g.: { src: "videos/reel1.mp4", caption: "..." }
+   Leave src:"" to show placeholder slot.
+   Designed for vertical 9:16 reel-style videos.
+   ──────────────────────────────────────────────────────────────── */
+const VIDEOS = [
+  { src: "vid1.mp4", caption: "Our first reel 🎬" },
+  { src: "vid3.mp4", caption: "That evening 🌅" },
+];
+
+/* ── TIMELINE ────────────────────────────────────────────────────────
+   Edit dates and descriptions as you like.
+   ──────────────────────────────────────────────────────────────── */
+const TIMELINE = [
+  { emoji:"👀", label:"The beginning",       desc:"The moment I noticed you and thought — there's something about her." },
+  { emoji:"💬", label:"First conversation",  desc:"A small exchange that stayed with me for days afterwards." },
+  { emoji:"☕", label:"First time together", desc:"The first time we spent time together and I had no reason to hurry away." },
+  { emoji:"💌", label:"Something shifted",   desc:"At some point it stopped being casual. I knew, and I think you did too." },
+  { emoji:"❤️", label:"Us",                  desc:"Every ordinary day that became something better because you were in it." },
+  { emoji:"🎂", label:"Today",               desc:"Your birthday — a good day to say out loud what I feel every day." },
+];
+
+/* ── THINGS I LOVE ───────────────────────────────────────────────────
+   Edit freely.
+   ──────────────────────────────────────────────────────────────── */
+const LOVE_ITEMS = [
+  { emoji:"😄", text:"The way your face changes when you're genuinely happy about something" },
+  { emoji:"🧠", text:"How sharp and perceptive you are — you catch things others miss" },
+  { emoji:"🤫", text:"How you care about people without needing anyone to notice" },
+  { emoji:"🌙", text:"Your quietness — it has weight and warmth, not emptiness" },
+  { emoji:"😂", text:"Your sense of humour — dry, honest, and perfectly timed" },
+  { emoji:"📚", text:"How you take things seriously when it matters, and let go when it doesn't" },
+  { emoji:"🎵", text:"Your taste — in music, in people, in small everyday things" },
+  { emoji:"🌿", text:"How steady you are. You don't scatter. You stay." },
+];
+
+/* ── WISH SKY MESSAGES ───────────────────────────────────────────────
+   These lines animate in the new dynamic section.
+   ──────────────────────────────────────────────────────────────── */
+const WISH_LINES = [
+  'joy that stays',
+  'laughter that echoes',
+  'soft days and bright nights',
+  'love that keeps growing',
+  'peace in every season',
+  'more memories together',
+  'dreams coming true',
+  'always us'
+];
+
+/* ── RELATIONSHIP START DATE ─────────────────────────────────────────
+   Format: 'YYYY-MM-DD'  (for "Days Together" counter)
+   ──────────────────────────────────────────────────────────────── */
+const START_DATE = '2023-02-14';
+
+/* ================================================================
+   AUTO-CODE BELOW — no edits needed beyond this point
+================================================================ */
+
+/* LOADER */
+window.addEventListener('load',()=>{
+  const audio=document.getElementById('bg-music');
+  const musicButton=document.getElementById('music-btn');
+  audio.play().then(()=>{
+    playing=true;
+    musicButton.textContent='🎶';
+    musicButton.classList.add('playing');
+  }).catch(()=>{});
+  setTimeout(()=>{
+    document.getElementById('loader').classList.add('hide');
+    launchFireworks(8);
+    launchBalloons();
+  },3000);
+});
+
+/* STARS */
+const starsEl=document.getElementById('stars');
+for(let i=0;i<140;i++){
+  const s=document.createElement('div');s.className='star';
+  s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;
+    animation-delay:${Math.random()*4}s;animation-duration:${1.5+Math.random()*2.5}s;
+    width:${1+Math.random()*2}px;height:${1+Math.random()*2}px;opacity:${0.2+Math.random()*0.8}`;
+  starsEl.appendChild(s);
+}
+
+/* FLOATERS */
+const floatEm=['🌸','💕','✨','🌹','💫','🎀','🌷','💝','🎉','💖','⭐','🌺'];
+setInterval(()=>{
+  const el=document.createElement('div');el.className='floater';
+  el.textContent=floatEm[Math.floor(Math.random()*floatEm.length)];
+  el.style.cssText=`left:${Math.random()*100}%;animation-duration:${9+Math.random()*11}s;font-size:${.9+Math.random()*1.1}rem;`;
+  document.body.appendChild(el);setTimeout(()=>el.remove(),22000);
+},1100);
+
+/* PETALS */
+const petalEm=['🌸','🌺','🌼','🌷'];
+for(let i=0;i<22;i++){
+  const p=document.createElement('div');p.className='petal';
+  p.textContent=petalEm[Math.floor(Math.random()*petalEm.length)];
+  p.style.cssText=`left:${Math.random()*100}%;animation-duration:${11+Math.random()*16}s;animation-delay:${Math.random()*12}s;font-size:${.7+Math.random()*.7}rem;`;
+  document.body.appendChild(p);
+}
+
+/* BALLOONS */
+function launchBalloons(){
+  const colors=['#e8536a','#f9c5d0','#d4a853','#9b59b6','#f06090','#ffcc44'];
+  const container=document.getElementById('balloons-container');
+  for(let i=0;i<14;i++) setTimeout(()=>{
+    const b=document.createElement('div');b.className='balloon';
+    b.style.cssText=`left:${5+Math.random()*90}%;background:${colors[Math.floor(Math.random()*colors.length)]};
+      width:${42+Math.random()*22}px;height:${58+Math.random()*22}px;
+      animation-duration:${7+Math.random()*9}s;animation-delay:${Math.random()*2.5}s;opacity:${.6+Math.random()*.4};`;
+    container.appendChild(b);setTimeout(()=>b.remove(),18000);
+  },i*280);
+}
+setInterval(launchBalloons,16000);
+
+/* FIREWORKS */
+function launchFireworks(count=6){
+  const colors=['#e8536a','#f9c5d0','#d4a853','#ffffff','#9b59b6','#ffcc44'];
+  for(let f=0;f<count;f++) setTimeout(()=>{
+    const fw=document.createElement('div');fw.className='firework';
+    fw.style.cssText=`left:${8+Math.random()*84}vw;top:${4+Math.random()*50}vh`;
+    for(let s=0;s<28;s++){
+      const sp=document.createElement('div');sp.className='firework-spark';
+      const angle=(s/28)*360,dist=50+Math.random()*70;
+      sp.style.cssText=`background:${colors[Math.floor(Math.random()*colors.length)]};
+        --tx:${Math.cos(angle*Math.PI/180)*dist}px;--ty:${Math.sin(angle*Math.PI/180)*dist}px;
+        animation-duration:${.65+Math.random()*.45}s;animation-delay:${Math.random()*.2}s;`;
+      fw.appendChild(sp);
+    }
+    document.body.appendChild(fw);setTimeout(()=>fw.remove(),1600);
+  },f*350);
+}
+setInterval(()=>launchFireworks(5),9000);
+
+/* MUSIC */
+let playing=false;
+function toggleMusic(){
+  const audio=document.getElementById('bg-music'),btn=document.getElementById('music-btn');
+  if(playing){audio.pause();btn.textContent='🎵';btn.classList.remove('playing');}
+  else{audio.play().catch(()=>{});btn.textContent='🎶';btn.classList.add('playing');}
+  playing=!playing;
+}
+
+// Try to start music after first user interaction (browser-safe pattern)
+document.addEventListener('pointerdown',()=>{
+  if(playing) return;
+  const audio=document.getElementById('bg-music');
+  const btn=document.getElementById('music-btn');
+  audio.play().then(()=>{
+    playing=true;
+    btn.textContent='🎶';
+    btn.classList.add('playing');
+  }).catch(()=>{});
+},{once:true});
+
+/* CONFETTI */
+function burst(e){
+  const colors=['#e8536a','#f9c5d0','#d4a853','#9b59b6','#ffcc44','#fff'];
+  for(let i=0;i<30;i++){
+    const p=document.createElement('div');p.className='confetti-p';
+    p.style.cssText=`left:${e.clientX}px;top:${e.clientY}px;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      transform:translate(${(Math.random()-.5)*220}px,${(Math.random()-.5)*220}px);
+      animation-duration:${.9+Math.random()*.6}s;border-radius:${Math.random()>.5?'50%':'2px'};`;
+    document.body.appendChild(p);setTimeout(()=>p.remove(),1600);
+  }
+}
+
+/* SPARKLE TRAIL */
+let lastSp=0;
+document.addEventListener('mousemove',e=>{
+  const now=Date.now();if(now-lastSp<55)return;lastSp=now;
+  const sp=document.createElement('div');sp.className='sparkle';
+  const clrs=['#e8536a','#f9c5d0','#d4a853','#fff'];
+  sp.style.cssText=`left:${e.clientX-6}px;top:${e.clientY-6}px;
+    background:${clrs[Math.floor(Math.random()*clrs.length)]};
+    width:${6+Math.random()*8}px;height:${6+Math.random()*8}px;`;
+  document.body.appendChild(sp);setTimeout(()=>sp.remove(),700);
+});
+
+/* BUILD POLAROIDS */
+(function(){
+  const track=document.getElementById('polaroid-track');
+  function makeItem(p){
+    const item=document.createElement('div');item.className='polaroid-item';
+    const clip=document.createElement('div');clip.className='clip-icon';clip.textContent='📎';
+    const str=document.createElement('div');str.className='string-line';
+    const frame=document.createElement('div');frame.className='polaroid-frame';
+    if(p.src){
+      const img=document.createElement('img');
+      img.className='polaroid-img';img.src=p.src;img.alt=p.caption;
+      frame.appendChild(img);
+    }else{
+      const ph=document.createElement('div');ph.className='polaroid-placeholder';ph.textContent='📷';
+      frame.appendChild(ph);
+    }
+    const cap=document.createElement('div');cap.className='polaroid-caption';cap.textContent=p.caption;
+    frame.appendChild(cap);
+    item.appendChild(clip);item.appendChild(str);item.appendChild(frame);
+    return item;
+  }
+  PHOTOS.forEach(p=>track.appendChild(makeItem(p)));
+  // duplicate for seamless infinite scroll
+  const clone=track.cloneNode(true);
+  // strip IDs from clone to avoid duplicates
+  track.parentNode.appendChild(clone);
+  // use the first track only (we'll loop via JS)
+  PHOTOS.forEach(p=>track.appendChild(makeItem(p))); // double the items in one track for looping
+})();
+
+/* AUTO-SCROLL POLAROIDS */
+(function(){
+  const track=document.getElementById('polaroid-track');
+  let pos=0,paused=false;
+  track.addEventListener('mouseenter',()=>paused=true);
+  track.addEventListener('mouseleave',()=>paused=false);
+  function step(){
+    if(!paused){
+      pos+=0.55;
+      const half=track.scrollWidth/2;
+      if(pos>=half) pos=0;
+      track.style.transform=`translateX(-${pos}px)`;
+    }
+    requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+})();
+
+/* BUILD TIMELINE */
+(function(){
+  const list=document.getElementById('timeline-list');
+  TIMELINE.forEach(item=>{
+    const el=document.createElement('div');el.className='tl-item reveal';
+    el.innerHTML=`
+      <div class="tl-side"><p class="tl-label">${item.label}</p><p class="tl-desc">${item.desc}</p></div>
+      <div class="tl-dot">${item.emoji}</div>
+      <div class="tl-side"></div>`;
+    list.appendChild(el);
+  });
+})();
+
+/* BUILD LOVE TILES */
+(function(){
+  const grid=document.getElementById('love-grid');
+  LOVE_ITEMS.forEach((item,index)=>{
+    const tile=document.createElement('div');tile.className='love-tile reveal';
+    tile.style.setProperty('--i',index);
+    tile.innerHTML=`<span class="love-tile-emoji">${item.emoji}</span><p class="love-tile-text">${item.text}</p>`;
+    tile.addEventListener('click',()=>burst({clientX:window.innerWidth/2,clientY:window.innerHeight/2}));
+    grid.appendChild(tile);
+  });
+
+  const tiles=[...grid.querySelectorAll('.love-tile')];
+  if(tiles.length){
+    let activeIndex=0;
+    setInterval(()=>{
+      tiles.forEach(t=>t.classList.remove('active'));
+      tiles[activeIndex].classList.add('active');
+      activeIndex=(activeIndex+1)%tiles.length;
+    },2100);
+  }
+})();
+
+/* LOVE SECTION SPARKS */
+(function(){
+  const layer=document.getElementById('love-spark-layer');
+  if(!layer) return;
+  const sparkles=['💖','✨','💗','🌸'];
+
+  function spawnLoveSpark(){
+    const sp=document.createElement('span');
+    sp.className='love-spark';
+    sp.textContent=sparkles[Math.floor(Math.random()*sparkles.length)];
+    sp.style.left=`${Math.random()*100}%`;
+    sp.style.fontSize=`${.65+Math.random()*.75}rem`;
+    sp.style.animationDuration=`${3.2+Math.random()*2.2}s`;
+    layer.appendChild(sp);
+    setTimeout(()=>sp.remove(),6000);
+  }
+
+  for(let i=0;i<8;i++) setTimeout(spawnLoveSpark,i*260);
+  setInterval(spawnLoveSpark,720);
+})();
+
+/* BUILD VIDEOS */
+(function(){
+  const grid=document.getElementById('videos-grid');
+  VIDEOS.forEach((v,index)=>{
+    const card=document.createElement('article');
+    card.className='video-card reveal';
+
+    const head=document.createElement('div');
+    head.className='video-card-head';
+    head.innerHTML=`<span class="video-chip">reel</span><span class="video-index">#${index+1}</span>`;
+
+    const slot=document.createElement('div');slot.className='video-slot';
+    if(v.src){
+      const vid=document.createElement('video');
+      vid.src=v.src;vid.controls=true;vid.loop=true;vid.playsInline=true;vid.preload='metadata';
+      vid.defaultMuted=true;vid.muted=true;
+      slot.appendChild(vid);
+    }else{
+      slot.innerHTML=`<div class="vs-reel-tag">REEL</div><div class="vs-icon">🎬</div><div class="vs-label">${v.caption}</div>`;
+    }
+
+    const caption=document.createElement('p');
+    caption.className='video-caption';
+    caption.textContent=v.caption;
+
+    card.appendChild(head);
+    card.appendChild(slot);
+    card.appendChild(caption);
+    grid.appendChild(card);
+  });
+})();
+
+/* BUILD WISH SKY */
+(function(){
+  const ticker=document.getElementById('wish-ticker-track');
+  const orbits=document.getElementById('wish-orbits');
+  if(!ticker||!orbits) return;
+
+  const tickerItems=[...WISH_LINES,...WISH_LINES];
+  tickerItems.forEach(line=>{
+    const chip=document.createElement('span');
+    chip.className='wish-chip';
+    chip.textContent=`✦ ${line}`;
+    ticker.appendChild(chip);
+  });
+
+  function spawnBubble(){
+    const b=document.createElement('div');
+    b.className='wish-bubble';
+    const size=14+Math.random()*18;
+    const duration=4.6+Math.random()*3.2;
+    b.textContent=WISH_LINES[Math.floor(Math.random()*WISH_LINES.length)];
+    b.style.left=`${4+Math.random()*92}%`;
+    b.style.fontSize=`${size}px`;
+    b.style.animationDuration=`${duration}s`;
+    orbits.appendChild(b);
+    setTimeout(()=>b.remove(),(duration+0.3)*1000);
+  }
+
+  for(let i=0;i<7;i++) setTimeout(spawnBubble,i*380);
+  setInterval(spawnBubble,760);
+})();
+
+/* SCROLL REVEAL */
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});
+},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+/* DAYS COUNTER */
+const diff=Math.floor((new Date()-new Date(START_DATE))/86400000);
+document.getElementById('cnt-days').textContent=diff>0?diff:'∞';
+
+</script>
+</body>
+</html>
